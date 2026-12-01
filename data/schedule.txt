@@ -9,24 +9,6 @@
 # Julia's and Melissa's regular hours live in app.js; add a line for them only to override one day.
 # Time off from timeoff.txt shows automatically. Lines starting with "# " are ignored.
 
-# ---- Week of Nov 9 (Wed 11/11 closed, below) ----
-Monday (11/9):
-Mohith: 8:00 AM - 11:00 AM
-
-Tuesday (11/10):
-Vignesh: 1:00 PM - 9:30 PM
-Balaji: 9:00 AM - 5:30 PM
-
-Thursday (11/12):
-Vignesh: 8:30 AM - 5:30 PM
-Balaji: 1:00 PM - 5:30 PM
-Mohith: 8:30 AM - 5:30 PM
-
-Friday (11/13):
-Vignesh: 5:00 PM - 8:30 PM
-Balaji: 9:00 AM - 5:30 PM
-Mohith: 8:30 AM - 5:30 PM
-
 # ---- Week of Nov 16 ----
 Monday (11/16):
 Mohith: 8:00 AM - 11:00 AM
@@ -62,6 +44,24 @@ Wednesday (11/25):
 Vignesh: 8:00 AM - 11:00 AM
 Balaji: 9:00 AM - 2:30 PM
 Mohith: 8:00 AM - 11:00 AM
+
+# ---- Week of Nov 30 ----
+Tuesday (12/1):
+Vignesh: 8:30 AM - 5:30 PM
+Balaji: 9:00 AM - 5:30 PM
+
+Wednesday (12/2):
+Vignesh: 8:00 AM - 11:00 AM
+Balaji: 5:00 PM - 9:00 PM
+Mohith: 2:30 PM - 5:30 PM
+
+Thursday (12/3):
+Vignesh: 8:30 AM - 5:30 PM
+Mohith: 1:00 PM - 5:30 PM
+
+Friday (12/4):
+Balaji: 9:00 AM - 5:30 PM
+Mohith: 8:30 AM - 5:30 PM
 
 # ---- University closed ----
 Wednesday (11/11):

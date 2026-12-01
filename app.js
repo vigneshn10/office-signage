@@ -40,8 +40,10 @@
     // With each data refresh, check whether these files changed on the site and reload
     // if so, so code updates show up within minutes instead of at the 2 AM reload.
     // A change has to be seen twice, UPDATE_CONFIRM_MS apart, before the screen reloads.
-    UPDATE_FILES: ['app.js', 'style.css'],
-    UPDATE_CONFIRM_MS: 60 * 1000,
+    // Schedule, events and time off are included, so a push of new data also reloads the screen.
+    UPDATE_FILES: ['app.js', 'style.css', 'data/schedule.txt', 'data/events.txt', 'data/timeoff.txt'],
+    UPDATE_CHECK_MS: 2 * 60 * 1000,   // check every 2 min -> reloaded within ~5 min of a push
+    UPDATE_CONFIRM_MS: 30 * 1000,
 
     DATA_FILES: {
       schedule: 'data/schedule.txt',
@@ -1413,7 +1415,7 @@
     syncHeaderHeight();
     scheduleDailyReload();
     watchForUpdates();
-    setInterval(checkForUpdate, CONFIG.REFRESH_MS);
+    setInterval(checkForUpdate, CONFIG.UPDATE_CHECK_MS);
     if (CONFIG.IDLE_DRIFT_MS) setInterval(driftIdleClock, CONFIG.IDLE_DRIFT_MS);
 
     function start() {
