@@ -34,7 +34,7 @@ Location: 201 (TBC)
 Staff: Melissa
 
 Animation Showcase:
-Dates: Dec 8, 2026 (Tue)
+Dates: Dec 9, 2026 (Wed)
 Timings: 6:00 PM - 10:00 PM
 Location: 201
 Student Worker: Vignesh
@@ -44,3 +44,4 @@ Dates: Dec 11, 2026 (Fri)
 Timings: 5:00 PM - 8:30 PM
 Location: DAK
 Student Worker: Balaji
+Note: More info pending
