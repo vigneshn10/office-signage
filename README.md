@@ -109,7 +109,8 @@ the rest appear as earlier ones pass. An event on its last day drops off once it
 
 **quote.json**: `{ "date": "YYYY-MM-DD", "text": "...", "author": "..." }` (+ `link`, `source`, `fetchedAt`).
 
-**Cat GIFs** (`data/catgifs.json`): GIF links from the Tenor search https://tenor.com/en-GB/search/cat-gifs, collected
+**Cat GIFs** (`data/catgifs.json`): GIF links from the Tenor searches https://tenor.com/en-GB/search/cat-gifs and
+https://tenor.com/en-GB/search/dog-memes-gifs, collected
 daily at 5:41 AM by `.github/workflows/fetch-cat-gifs.yml` (`scripts/fetch_cat_gifs.py`; links only, no GIFs copied).
 The screen shows a random one each lap, no repeats until the list is used up, with just a border: no title, clock or
 dots. The next one loads in the background; if none is ready the screen is skipped that lap (and after 3 failed GIFs

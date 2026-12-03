@@ -56,7 +56,7 @@
     TIMEOFF_MAX: 8,
     QUOTE_MAX_AGE_DAYS: 2,            // older quote.json -> use the fallback list
 
-    // Cat GIF screen: a random GIF each lap from Tenor's "cat gifs" search (data/catgifs.json,
+    // Cat & dog GIF screen: a random GIF each lap from Tenor's "cat gifs" and "dog memes" searches (data/catgifs.json,
     // refreshed daily by .github/workflows/fetch-cat-gifs.yml). The next one loads in the
     // background while the other screens show; if none is ready, the screen is skipped that lap.
     PETS: {

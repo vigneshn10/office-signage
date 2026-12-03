@@ -1,6 +1,6 @@
-name: Fetch cat GIFs
+name: Fetch cat and dog GIFs
 
-# Collects GIF links from the Tenor search https://tenor.com/en-GB/search/cat-gifs into
+# Collects GIF links from the Tenor searches cat-gifs and dog-memes-gifs into
 # data/catgifs.json (links only, no GIFs are copied). The screen shows a random one each
 # lap. If this job fails, the screen keeps using the last list (or skips that screen).
 

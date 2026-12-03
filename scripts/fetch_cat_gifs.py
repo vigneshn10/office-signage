@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Collect cat GIF links from a Tenor search page into data/catgifs.json.
+"""Collect cat GIF and dog meme links from Tenor search pages into data/catgifs.json.
 
-https://tenor.com/en-GB/search/cat-gifs lists ~50 results as links to view pages
+Each search page (cat-gifs, dog-memes-gifs) lists ~50 results as links to view pages
 (tenor.com/.../view/<slug>-gif-<id>); each view page names its GIF in og:image
 (media1.tenor.com/m/<id>/<name>.gif). This saves those links (no GIFs are copied)
 plus a link back to each Tenor page.
@@ -11,8 +11,11 @@ Usage: fetch_cat_gifs.py [out.json]      (exit 1 = too few found; old file kept)
 import html, json, re, sys, time, urllib.request
 from datetime import datetime, timezone
 
-SEARCH = "https://tenor.com/en-GB/search/cat-gifs"
-MAX_ITEMS = 60
+SEARCHES = [
+    "https://tenor.com/en-GB/search/cat-gifs",
+    "https://tenor.com/en-GB/search/dog-memes-gifs",
+]
+MAX_PER_SEARCH = 60
 MIN_ITEMS = 10
 UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
       "Chrome/126.0 Safari/537.36")
@@ -53,8 +56,15 @@ def gif_in(view_html):
 
 
 def main(out_path):
-    views = views_in(get(SEARCH))[:MAX_ITEMS]
-    print(f"{len(views)} results on {SEARCH}")
+    views = []
+    for search in SEARCHES:
+        try:
+            found = views_in(get(search))[:MAX_PER_SEARCH]
+        except RuntimeError as e:
+            print(f"::warning::{e}")
+            continue
+        print(f"{len(found)} results on {search}")
+        views += [v for v in found if v not in views]
     items = []
     for v in views:
         try:
@@ -72,7 +82,7 @@ def main(out_path):
         return 1
     data = {
         "source": "Tenor",
-        "sourceUrl": SEARCH,
+        "sourceUrls": SEARCHES,
         "updated": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "items": items,
     }
