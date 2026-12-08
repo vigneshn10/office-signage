@@ -4,5 +4,5 @@
 # Past entries hide automatically; upcoming ones are sorted soonest-first.
 # The Google Form appends new lines at the bottom. Lines starting with "# " are ignored.
 
-Julia: Oct 19 - Nov 2, 2026
-Melissa: Nov 6 - Nov 16, 2026
+Melissa: Dec 17 - Dec 21, 2026
+Julia: Dec 21, 2026 - Jan 5, 2027

@@ -9,40 +9,6 @@
 # Julia's and Melissa's regular hours live in app.js; add a line for them only to override one day.
 # Time off from timeoff.txt shows automatically. Lines starting with "# " are ignored.
 
-# ---- Week of Nov 23 (Thu 11/26 + Fri 11/27 closed, below) ----
-Monday (11/23):
-Vignesh: 8:30 AM - 5:30 PM
-Balaji: 9:00 AM - 2:30 PM
-Mohith: 8:00 AM - 11:00 AM
-
-Tuesday (11/24):
-Vignesh: 8:30 AM - 5:30 PM
-Balaji: 9:00 AM - 5:30 PM
-Mohith: 8:00 AM - 5:30 PM
-
-Wednesday (11/25):
-Vignesh: 8:00 AM - 11:00 AM
-Balaji: 9:00 AM - 2:30 PM
-Mohith: 8:00 AM - 11:00 AM
-
-# ---- Week of Nov 30 ----
-Tuesday (12/1):
-Vignesh: 8:30 AM - 5:30 PM
-Balaji: 9:00 AM - 5:30 PM
-
-Wednesday (12/2):
-Vignesh: 8:00 AM - 11:00 AM
-Balaji: 5:00 PM - 9:00 PM
-Mohith: 2:30 PM - 5:30 PM
-
-Thursday (12/3):
-Vignesh: 8:30 AM - 5:30 PM
-Mohith: 1:00 PM - 5:30 PM
-
-Friday (12/4):
-Balaji: 9:00 AM - 5:30 PM
-Mohith: 8:30 AM - 5:30 PM
-
 # ---- Week of Dec 7 ----
 Monday (12/7):
 Mohith: 8:00 AM - 11:00 AM
@@ -63,12 +29,38 @@ Friday (12/11):
 Balaji: 12:30 PM - 9:00 PM
 Mohith: 8:30 AM - 5:30 PM
 
+# ---- Week of Dec 14 ----
+Monday (12/14):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+
+Tuesday (12/15):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+
+Wednesday (12/16):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+
+Thursday (12/17):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+
+Friday (12/18):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+
 # ---- University closed ----
-Wednesday (11/11):
-Closed: Veterans Day
+Thursday (12/24):
+Closed: Winter closure
 
-Thursday (11/26):
-Closed: Thanksgiving
+Friday (12/25):
+Closed: Winter closure
 
-Friday (11/27):
-Closed: Thanksgiving
+Friday (1/1/2027):
+Closed: New Year's Day

@@ -4,10 +4,6 @@
 # Upcoming events show soonest first, as many as fit on the screen; an event drops off once
 # its end time has passed. Lines starting with "# " are ignored.
 
-Thanksgiving – University Closed:
-Dates: Nov 26 - Nov 27, 2026 (Thu - Fri)
-Note: 310 closed, no one scheduled
-
 Poitier – Safe Sets:
 Dates: Nov 30, 2026 (Mon)
 Timings: 3:00 PM - 10:00 PM
@@ -45,3 +41,11 @@ Timings: 5:00 PM - 8:30 PM
 Location: DAK
 Student Worker: Balaji
 Note: More info pending
+
+Winter Closure – 310 Closed:
+Dates: Dec 24 - Dec 25, 2026 (Thu - Fri)
+Note: 310 closed, no one scheduled
+
+New Year's Day – 310 Closed:
+Dates: Jan 1, 2027 (Fri)
+Note: 310 closed, no one scheduled
