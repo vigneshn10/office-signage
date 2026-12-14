@@ -11,8 +11,11 @@ on:
   schedule:
     # The feed rolls over at 05:00 UTC. 07:23 UTC = 12:23 AM in Phoenix (no DST).
     - cron: '23 7 * * *'
-    # Second attempt at 6:23 AM Phoenix in case the first run failed or was skipped.
+    # More attempts (6:23 AM, 8:23 AM, 11:23 AM Phoenix): BrainyQuote sometimes
+    # refuses GitHub's servers (HTTP 403); a later run usually gets through.
     - cron: '23 13 * * *'
+    - cron: '23 15 * * *'
+    - cron: '23 18 * * *'
   # Also run right away whenever this file is changed (e.g. a new FEED_URL).
   push:
     branches: [main]
@@ -33,7 +36,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Download and parse today's quote
         env:
@@ -53,17 +56,19 @@ jobs:
           })
 
           raw, err = None, None
-          for attempt in range(3):
+          for attempt in range(4):
               try:
                   with urllib.request.urlopen(req, timeout=20) as r:
                       raw = r.read()
                   break
               except Exception as e:
                   err = e
-                  time.sleep(5 * (attempt + 1))
+                  time.sleep(15 * (attempt + 1))
           if raw is None:
-              print(f"::error::Could not download the feed: {err}")
-              sys.exit(1)
+              # Usually BrainyQuote blocking GitHub (HTTP 403). Not a failure: the screen
+              # keeps the last quote, and a later run today will try again.
+              print(f"::warning::Could not download the feed, keeping the last quote: {err}")
+              sys.exit(0)
 
           try:
               item = ET.fromstring(raw).find("./channel/item")   # first item = today's quote
