@@ -38,6 +38,25 @@ Vignesh: 8:30 AM - 5:00 PM
 Balaji: 8:30 AM - 5:00 PM
 Mohith: 8:30 AM - 5:00 PM
 
+# ---- Week of Dec 21 (Thu 12/24 + Fri 12/25 closed, below) ----
+Monday (12/21):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+Saud: 8:30 AM - 5:00 PM
+
+Tuesday (12/22):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+Saud: 8:30 AM - 5:00 PM
+
+Wednesday (12/23):
+Vignesh: 8:30 AM - 5:00 PM
+Balaji: 8:30 AM - 5:00 PM
+Mohith: 8:30 AM - 5:00 PM
+Saud: 8:30 AM - 5:00 PM
+
 # ---- University closed ----
 Thursday (12/24):
 Closed: Winter closure
