@@ -109,6 +109,10 @@ the rest appear as earlier ones pass. An event on its last day drops off once it
 
 **quote.json**: `{ "date": "YYYY-MM-DD", "text": "...", "author": "..." }` (+ `link`, `source`, `fetchedAt`).
 
+**New Year countdown**: from Dec 1 to Jan 7 a "New Year" screen joins the rotation (before the GIF screen). It counts
+down live to midnight Jan 1, Phoenix time, then shows "Happy New Year" until Jan 7; after that it drops out on its own
+(the page reloads nightly). Dates: `CONFIG.NEWYEAR` in `app.js`.
+
 **Cat GIFs** (`data/catgifs.json`): GIF links from the Tenor searches https://tenor.com/en-GB/search/cat-gifs and
 https://tenor.com/en-GB/search/dog-memes-gifs, collected
 daily at 5:41 AM by `.github/workflows/fetch-cat-gifs.yml` (`scripts/fetch_cat_gifs.py`; links only, no GIFs copied).

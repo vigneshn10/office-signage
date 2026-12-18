@@ -414,6 +414,67 @@ body.is-idle { background: #000; }
   letter-spacing: 0.04em;
 }
 
+/* ---------- View 5: New Year countdown ---------- */
+.ny-card {
+  padding: 1em 0.9em 1.1em;
+  border-top: 0.22em solid var(--gold);
+  border-radius: 0.4em;
+  background: var(--maroon);
+  text-align: center;
+}
+.ny-year {
+  color: var(--gold);
+  font-size: 3.2em;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.ny-hello {
+  font-size: 1.5em;
+  font-weight: 700;
+  margin-bottom: 0.25em;
+}
+.ny-count {
+  display: flex;
+  justify-content: center;
+  gap: 0.45em;
+  margin-top: 0.7em;
+}
+.ny-cell {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: 0.45em 0.35em 0.4em;
+  border-radius: 0.3em;
+  background: rgba(0, 0, 0, 0.28);
+}
+.ny-num,
+.ny-unit,
+.ny-year,
+.ny-hello { white-space: nowrap; overflow: hidden; }
+.ny-num {
+  font-size: 1.9em;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+.ny-days .ny-num { color: var(--gold); }
+.ny-unit {
+  margin-top: 0.2em;
+  color: var(--muted);
+  font-size: 0.5em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+.ny-note {
+  margin-top: 0.9em;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.72em;
+}
+
 /* ---------- View 4: Cat GIFs ---------- */
 /* No header, clock or dots: a maroon border with a thin gold line, and the meme shown
    whole (never cropped, so the caption isn't cut off) on black, kindest to the OLED. */

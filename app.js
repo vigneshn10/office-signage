@@ -22,8 +22,11 @@
     ACTIVE_HOURS: { days: ['mon', 'tue', 'wed', 'thu', 'fri'], start: '08:00', end: '17:30' },
     IDLE_DRIFT_MS: 60 * 1000,         // idle clock moves slightly every minute (limits burn-in)
 
-    VIEW_ORDER: ['schedule', 'events', 'quote', 'pets'],
-    VIEW_DURATION_MS: { schedule: 20000, events: 15000, quote: 15000, pets: 15000 },
+    VIEW_ORDER: ['schedule', 'events', 'quote', 'newyear', 'pets'],
+    VIEW_DURATION_MS: { schedule: 20000, events: 15000, quote: 15000, newyear: 12000, pets: 15000 },
+    // New Year screen: shown Dec 1 - Jan 7 only. Counts down to midnight Jan 1 (Phoenix),
+    // then says "Happy New Year" until it drops out of the rotation.
+    NEWYEAR: { FROM: [11, 1], UNTIL: [0, 7] },   // [month0, day]
     // The schedule shows today and the weekdays after it (never past days), as many as fit
     // at a readable size with Time Off below. If Time Off leaves room for fewer than 2 days,
     // the schedule slot is split: days first, then Time Off. This is the days' share.
@@ -706,6 +709,13 @@
         if (cells[j].getBoundingClientRect().right > edge) return false;
       }
     }
+    // New Year countdown: each number and label has to fit inside its own box.
+    var ny = c.querySelectorAll('.ny-cell > *, .ny-card > .ny-year, .ny-card > .ny-hello');
+    for (var k = 0; k < ny.length; k++) {
+      var box = ny[k].parentElement.getBoundingClientRect(), r = ny[k].getBoundingClientRect();
+      if (r.left < box.left - 0.5 || r.right > box.right + 0.5) return false;
+      if (ny[k].scrollWidth > ny[k].clientWidth + 1) return false;   // text wider than its line
+    }
     // Dates/times that must stay on one line also have to stay inside their card's padding.
     var spans = c.querySelectorAll('.event .nowrap');
     for (var i = 0; i < spans.length; i++) {
@@ -1048,12 +1058,77 @@
     return 1;
   }
 
-  var RENDER = { schedule: renderSchedule, events: renderEvents, quote: renderQuote, pets: renderPets };
+  /* ---------- View 5: New Year countdown ---------- */
+  function inNewYearSeason(todayN) {
+    var p = ymdOf(todayN), F = CONFIG.NEWYEAR.FROM, U = CONFIG.NEWYEAR.UNTIL;
+    return (p.m0 === F[0] && p.d >= F[1]) || (p.m0 === U[0] && p.d <= U[1]);
+  }
+
+  // Midnight Jan 1 in Phoenix (UTC-7, no DST) of the coming year, as a UTC timestamp.
+  function newYearTarget(todayN) {
+    var p = ymdOf(todayN);
+    var year = p.m0 === 11 ? p.y + 1 : p.y;
+    return { year: year, at: Date.UTC(year, 0, 1, 7, 0, 0) };
+  }
+
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+  // Called from tickClock every second: updates the numbers in place while the screen is up.
+  function tickNewYear(force) {
+    var v = viewEl('newyear');
+    if (!v || (!force && !v.classList.contains('active'))) return;
+    var t = newYearTarget(todayNum());
+    var left = Math.max(0, Math.floor((t.at - Date.now()) / 1000));
+    var box = v.querySelector('.ny-count');
+    if (!box) return;
+    if (left === 0) { if (!force) safeRender('newyear', v); return; }   // midnight: switch to "Happy New Year"
+    var parts = { d: Math.floor(left / 86400), h: Math.floor(left / 3600) % 24, m: Math.floor(left / 60) % 60, s: left % 60 };
+    ['d', 'h', 'm', 's'].forEach(function (k) {
+      var e = box.querySelector('[data-u="' + k + '"]');
+      var txt = k === 'd' ? String(parts.d) : pad2(parts[k]);
+      if (e && e.textContent !== txt) e.textContent = txt;
+    });
+  }
+
+  function renderNewYear(view) {
+    var today = todayNum();
+    var t = newYearTarget(today);
+    var body = view.querySelector('.view-body');
+    body.textContent = '';
+    var fr = newFrame(body, true);
+    var card = el('div', 'ny-card');
+    if (Date.now() >= t.at) {
+      setSubtitle(view, longDate(today));
+      card.appendChild(el('div', 'ny-hello', 'Happy New Year'));
+      card.appendChild(el('div', 'ny-year', String(t.year)));
+    } else {
+      setSubtitle(view, 'Countdown to ' + t.year);
+      card.appendChild(el('div', 'ny-year', String(t.year)));
+      var row = el('div', 'ny-count');
+      [['d', 'days'], ['h', 'hours'], ['m', 'minutes'], ['s', 'seconds']].forEach(function (u) {
+        var cell = el('div', 'ny-cell' + (u[0] === 'd' ? ' ny-days' : ''));
+        var num = el('span', 'ny-num', u[0] === 'd' ? '000' : '00');   // widest values, for sizing
+        num.setAttribute('data-u', u[0]);
+        cell.appendChild(num);
+        cell.appendChild(el('span', 'ny-unit', u[1]));
+        row.appendChild(cell);
+      });
+      card.appendChild(row);
+      card.appendChild(el('div', 'ny-note', 'Midnight, Jan 1 · Phoenix time'));
+    }
+    fr.fit.appendChild(card);
+    fitFrame(fr, CONFIG.FIT.FLOOR, CONFIG.FIT.QUOTE_MAX);
+    tickNewYear(true);                // real numbers in place before the screen appears
+    return 1;
+  }
+
+  var RENDER = { schedule: renderSchedule, events: renderEvents, quote: renderQuote, pets: renderPets, newyear: renderNewYear };
   var FAIL_MSG = {
     schedule: 'Schedule unavailable — retrying…',
     events: 'Events unavailable — retrying…',
     quote: 'Quote unavailable — retrying…',
-    pets: 'Cat GIFs unavailable'
+    pets: 'Cat GIFs unavailable',
+    newyear: 'Countdown unavailable'
   };
 
   // A view that throws never stops the rotation: it shows its placeholder instead.
@@ -1241,6 +1316,8 @@
     var d = longDate(todayNum());
     if (dom.idleDate.textContent !== d) dom.idleDate.textContent = d;
 
+    tickNewYear();
+
     // Switch between rotation and idle clock when office hours start or end.
     applyMode();
 
@@ -1401,9 +1478,13 @@
     dom.idleDate = document.getElementById('idle-date');
     document.documentElement.style.setProperty('--fade', CONFIG.FADE_MS + 'ms');
     readDebugParams();
-    rot.order = rot.order.filter(function (name) { return !!viewEl(name); });
+    // Only screens the page has; the New Year screen only in its season (the page reloads
+    // nightly, so it comes and goes on its own). A pinned ?view= is always shown.
+    function wanted(name) { return !!viewEl(name) && (name !== 'newyear' || inNewYearSeason(todayNum())); }
+    if (rot.order.length > 1) rot.order = rot.order.filter(wanted);
+    else rot.order = rot.order.filter(function (name) { return !!viewEl(name); });
 
-    CONFIG.VIEW_ORDER.filter(function (name) { return !!viewEl(name); }).forEach(function (name) {
+    CONFIG.VIEW_ORDER.filter(function (name) { return rot.order.indexOf(name) >= 0 || (rot.order.length > 1 && wanted(name)); }).forEach(function (name) {
       var d = el('span', 'dot');
       d.setAttribute('data-for', name);
       dom.dots.appendChild(d);
@@ -1440,7 +1521,7 @@
   /* ---------- Exports (Node tests) / start (browser) ---------- */
   var API = {
     CONFIG: CONFIG, FALLBACK_QUOTES: FALLBACK_QUOTES,
-    dayNum: dayNum, ymdOf: ymdOf, weekdayOf: weekdayOf, weekMonday: weekMonday,
+    dayNum: dayNum, ymdOf: ymdOf, inNewYearSeason: inNewYearSeason, newYearTarget: newYearTarget, weekdayOf: weekdayOf, weekMonday: weekMonday,
     parseDatePart: parseDatePart, parseDateRange: parseDateRange,
     parseSchedule: parseSchedule, parseTimeOff: parseTimeOff, parseEvents: parseEvents, parseQuote: parseQuote,
     classifyValue: classifyValue, buildWeek: buildWeek, buildDays: buildDays, resolveTimeOff: resolveTimeOff,
